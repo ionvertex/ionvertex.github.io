@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<!-- ION Vertex — landing en borrador. No publicar sin el OK expreso de Cano. -->
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ION Vertex — Ciberseguridad e IA</title>
+  <meta name="description" content="ION Vertex. Ciberseguridad e IA aplicada. Sentinel-Log: detección de intrusiones en logs de servidor. Aegis-Audit, en roadmap.">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ION Vertex">
+  <meta property="og:title" content="ION Vertex — Ciberseguridad e IA">
+  <meta property="og:description" content="Sentinel-Log: detección de intrusiones en logs de servidor. Fuerza bruta, inyección SQL y XSS.">
+  <meta property="og:url" content="https://ionvertex.com/">
+  <meta property="og:image" content="https://ionvertex.com/assets/logo-ion-vertex.png">
+  <style>
+    :root{
+      --bg:#0a0c10; --bg-2:#0e1117; --panel:#12161f; --line:#232a38;
+      --text:#e8ecf3; --muted:#9aa6ba; --blue:#2f7bff; --cyan:#19c2e6; --gold:#f2b33d;
+      --radius:14px; --max:1080px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--text);
+      font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+      line-height:1.6;-webkit-font-smoothing:antialiased}
+    a{color:var(--cyan);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+    header{border-bottom:1px solid var(--line);background:rgba(10,12,16,.92);
+      position:sticky;top:0;z-index:10}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;
+      padding:12px 0;flex-wrap:wrap}
+    .brand{display:flex;align-items:center;gap:10px;color:var(--text);font-weight:700;
+      letter-spacing:.14em;font-size:.95rem}
+    .brand img{height:34px;width:auto;display:block}
+    .brand:hover{text-decoration:none}
+    nav.links{display:flex;gap:20px;flex-wrap:wrap;font-size:.95rem}
+    nav.links a{color:var(--muted)}
+    nav.links a:hover{color:var(--text);text-decoration:none}
+    .hero{padding:72px 0 56px;text-align:center;
+      background:radial-gradient(720px 320px at 50% -60px,rgba(47,123,255,.16),transparent 70%)}
+    .hero img.logo{width:min(620px,92vw);height:auto;display:block;margin:0 auto 28px}
+    .hero h1{font-size:clamp(1.7rem,4.4vw,2.6rem);line-height:1.2;margin:0 0 14px;font-weight:750}
+    .hero p.lead{color:var(--muted);font-size:1.12rem;max-width:680px;margin:0 auto 30px}
+    .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+    .btn{display:inline-block;padding:12px 22px;border-radius:10px;font-weight:650;
+      border:1px solid var(--line);color:var(--text);background:var(--panel)}
+    .btn:hover{text-decoration:none;border-color:var(--blue)}
+    .btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+    .btn.primary:hover{background:#1f6bf0}
+    section{padding:56px 0}
+    section.alt{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .kicker{color:var(--cyan);text-transform:uppercase;letter-spacing:.18em;
+      font-size:.78rem;font-weight:700;margin:0 0 8px}
+    h2{font-size:clamp(1.45rem,3.4vw,2rem);margin:0 0 12px;line-height:1.25}
+    .sub{color:var(--muted);max-width:760px;margin:0 0 32px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+    .card h3{margin:0 0 8px;font-size:1.05rem}
+    .card p{margin:0;color:var(--muted);font-size:.97rem}
+    .tag{display:inline-block;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+      font-size:.78rem;color:var(--gold);border:1px solid rgba(242,179,61,.45);
+      border-radius:999px;padding:2px 10px;margin-bottom:12px}
+    figure{margin:36px 0 0}
+    figure img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:var(--radius)}
+    figcaption{color:var(--muted);font-size:.9rem;margin-top:10px;text-align:center}
+    .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;counter-reset:paso}
+    .step{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+    .step::before{counter-increment:paso;content:counter(paso);
+      display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;
+      border-radius:50%;border:1px solid var(--cyan);color:var(--cyan);font-weight:700;margin-bottom:12px}
+    .step h3{margin:0 0 8px;font-size:1.05rem}
+    .step p{margin:0;color:var(--muted);font-size:.97rem}
+    .roadmap{border:1px dashed var(--line);border-radius:var(--radius);padding:24px;background:var(--panel)}
+    .roadmap p{color:var(--muted);margin:0;max-width:760px}
+    .contact{text-align:center}
+    .contact .mail{font-size:clamp(1.1rem,3vw,1.45rem);font-weight:700;word-break:break-all}
+    .social{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+    footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.92rem}
+    .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    @media (max-width:560px){.hero{padding:48px 0 40px}section{padding:42px 0}}
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#inicio" aria-label="ION Vertex, inicio">
+      <img src="assets/simbolo-ion-vertex.png" alt="">
+      <span>ION&nbsp;VERTEX</span>
+    </a>
+    <nav class="links" aria-label="Principal">
+      <a href="#sentinel">Sentinel-Log</a>
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+
+  <div class="hero">
+    <div class="wrap">
+      <img class="logo" src="assets/logo-ion-vertex.png" alt="ION Vertex">
+      <h1>Ciberseguridad e IA aplicada</h1>
+      <p class="lead">Herramientas de detección y auditoría para saber qué está pasando
+        en tu servidor, sin humo: lo que se ve en los registros, explicado claro.</p>
+      <div class="cta">
+        <a class="btn primary" href="#sentinel">Ver Sentinel-Log</a>
+        <a class="btn" href="mailto:contacto@ionvertex.com">contacto@ionvertex.com</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="sentinel">
+    <div class="wrap">
+      <p class="kicker">Producto base</p>
+      <h2>Sentinel-Log</h2>
+      <p class="sub">Detección de intrusiones a partir de los logs de tu servidor.
+        Sentinel-Log lee los registros de acceso, reconoce patrones de ataque conocidos
+        y genera alertas clasificadas por severidad, guardadas para poder revisarlas después.
+        Es una herramienta de detección: ayuda a ver el intento, no promete cubrirlo todo.</p>
+
+      <div class="grid">
+        <article class="card">
+          <span class="tag">BRUTE_FORCE</span>
+          <h3>Fuerza bruta</h3>
+          <p>Intentos repetidos de acceso desde un mismo origen en poco tiempo,
+            por encima de un umbral configurable.</p>
+        </article>
+        <article class="card">
+          <span class="tag">SQL_INJECTION</span>
+          <h3>Inyección SQL</h3>
+          <p>Patrones de inyección en las peticiones registradas, marcados con
+            severidad crítica.</p>
+        </article>
+        <article class="card">
+          <span class="tag">XSS_ATTEMPT</span>
+          <h3>XSS</h3>
+          <p>Intentos de inyección de scripts en parámetros y rutas que aparecen
+            en el registro de acceso.</p>
+        </article>
+        <article class="card">
+          <span class="tag">PATH_TRAVERSAL</span>
+          <h3>Escaneo de rutas</h3>
+          <p>Exploración de rutas y ataques de path traversal contra ficheros
+            fuera del directorio web.</p>
+        </article>
+      </div>
+
+      <figure>
+        <img src="assets/sentinel-funcionando.png"
+             alt="Sentinel-Log en ejecución: detecta inyección SQL, XSS, escaneo de rutas y fuerza bruta sobre un registro de prueba">
+        <figcaption>Sentinel-Log contra un registro de ataque de prueba.
+          Las alertas quedan guardadas en SQLite y exportadas a JSON.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="como-funciona" class="alt">
+    <div class="wrap">
+      <p class="kicker">Cómo funciona</p>
+      <h2>Del registro a la alerta</h2>
+      <p class="sub">Sin agentes pesados ni paneles opacos: un proceso que lee el log
+        que tu servidor ya genera.</p>
+      <div class="steps">
+        <div class="step">
+          <h3>Lee el log</h3>
+          <p>Monitoriza el registro de acceso del servidor y procesa las líneas
+            de forma concurrente.</p>
+        </div>
+        <div class="step">
+          <h3>Clasifica el intento</h3>
+          <p>Contrasta cada petición con patrones de ataque conocidos y asigna
+            una severidad a lo que detecta.</p>
+        </div>
+        <div class="step">
+          <h3>Guarda la alerta</h3>
+          <p>Las alertas se almacenan en SQLite y se exportan a JSON para
+            revisarlas o integrarlas con otras herramientas.</p>
+        </div>
+      </div>
+      <p style="margin-top:28px;color:var(--muted)">El código de Sentinel-Log es público:
+        <a href="https://github.com/antoniojoseojedacanovaca/Sentinel-Log" rel="noopener">github.com/antoniojoseojedacanovaca/Sentinel-Log</a>.</p>
+    </div>
+  </section>
+
+  <section id="roadmap">
+    <div class="wrap">
+      <p class="kicker">Roadmap</p>
+      <h2>Aegis-Audit</h2>
+      <div class="roadmap">
+        <p>En desarrollo. Aegis-Audit auditará la exposición web de un sitio:
+          cabeceras de seguridad HTTP, configuración SSL/TLS y superficie expuesta,
+          con un informe de riesgo claro. Todavía no está disponible; cuando lo esté,
+          se anunciará aquí y en nuestras redes.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto" class="alt contact">
+    <div class="wrap">
+      <p class="kicker">Contacto</p>
+      <h2>¿Quieres probar Sentinel como tester?</h2>
+      <p class="sub" style="margin-left:auto;margin-right:auto">Buscamos empresas que quieran
+        probar Sentinel-Log en su servidor y contarnos qué les funciona y qué no.
+        Escríbenos y lo hablamos.</p>
+      <p class="mail"><a href="mailto:contacto@ionvertex.com">contacto@ionvertex.com</a></p>
+      <div class="social">
+        <a class="btn" href="https://github.com/ionvertex" rel="noopener">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/company/ionvertex" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://www.instagram.com/ionvertex/" rel="noopener">Instagram</a>
+        <a class="btn" href="https://x.com/ionvertex" rel="noopener">X</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>ION Vertex — Ciberseguridad e IA</span>
+    <span><a href="mailto:contacto@ionvertex.com">contacto@ionvertex.com</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
